@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zanzibar Excursions | Muhammed Tour & Safari</title>
+  <meta name="description" content="Book Spice Farm, Mnemba dolphins & snorkeling, Jozani Forest, Safari Blue, Prison Island and Nakupenda sandbank.">
+  <meta name="keywords" content="Zanzibar tours, Spice farm, Mnemba, Jozani, Safari Blue, Prison Island, Nakupenda">
+  <link rel="canonical" href="https://example.com/zanzibar.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/img/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "Muhammed Tour and Safari",
+    "image": "assets/img/logo.svg",
+    "telephone": "+255718665620",
+    "email": "muhammedsalum625@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tunguu",
+      "addressRegion": "Zanzibar",
+      "addressCountry": "TZ"
+    },
+    "url": "https://example.com/zanzibar.html",
+    "sameAs": [
+      "https://www.instagram.com/muhammed_zanzibar/",
+      "https://www.facebook.com/"
+    ]
+  }
+  </script>
+  <style>
+    /* Styling for the details view */
+    .details-view {
+      display: none;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+    }
+    
+    .details-view.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .detail-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+    
+    .detail-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .detail-item.reverse {
+      flex-direction: row-reverse;
+    }
+    
+    .detail-text {
+      flex: 1;
+      padding: 1.5rem;
+      background: #f8f8f8;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    
+    .detail-image {
+      flex: 1;
+      height: 250px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .detail-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .detail-item,
+      .detail-item.reverse {
+        flex-direction: column;
+      }
+      
+      .detail-image {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container flex-between">
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" class="logo-svg">
+          <polygon points="50,70 90,30 130,70 170,20 210,70" fill="#ff7a00" />
+          <text x="230" y="50" font-family="Outfit" font-size="20" font-weight="700" fill="#ffffff">MOHAMMED</text>
+          <text x="230" y="75" font-family="Outfit" font-size="18" font-weight="600" fill="#ff7a00">TOUR AND SAFARI</text>
+        </svg>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open Menu"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav">
+        <ul class="menu">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li class="has-dropdown">
+            <a href="tours.html">Safari</a>
+            <ul class="dropdown">
+              <li><a href="tours.html#serengeti">Serengeti Safari</a></li>
+              <li><a href="tours.html#ngorongoro">Ngorongoro Crater</a></li>
+              <li><a href="tours.html#kilimanjaro">Kilimanjaro Trek</a></li>
+              <li><a href="tours.html#tarangire">Tarangire</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="zanzibar.html">Zanzibar</a>
+            <ul class="dropdown">
+              <li><a href="zanzibar.html#spice">Spice Farm Tour</a></li>
+              <li><a href="zanzibar.html#mnemba">Mnemba Dolphin & Snorkeling</a></li>
+              <li><a href="zanzibar.html#jozani">Jozani Forest</a></li>
+              <li><a href="zanzibar.html#safariblue">Safari Blue</a></li>
+              <li><a href="zanzibar.html#prison">Prison Island</a></li>
+              <li><a href="zanzibar.html#nakupenda">Nakupenda Sandbank</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="cta">
+            <a href="booking.html" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Book Now</a>
+          </li>
+          <li class="cta">
+            <a target="_blank" href="https://wa.me/255718665620?text=Hello%20Muhammed%20Tours!%20I%27d%20like%20to%20book%20a%20tour." class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main class="container section zanzibar-experiences">
+  <header class="section-head">
+    <h1>Zanzibar Experiences</h1>
+    <p>Culture, beaches and underwater wonders — curated for every traveler.</p>
+  </header>
+
+  <div class="grid-3" id="cards-container">
+    <article class="card" data-title="Spice Farm & Stone Town"
+      data-description="Discover the rich spices of Zanzibar and explore the UNESCO heritage streets of Stone Town. Enjoy clove, cinnamon, and vanilla scents along with cultural history."
+      data-image1="assets/img/spice2.jpg"
+      data-image2="assets/img/stone-town.jpg">
+      <div class="image" style="background-image:url('assets/img/spice2.jpeg');"></div>
+      <div class="card-body">
+        <h3>Spice Farm & Stone Town</h3>
+        <p>Discover fragrant plantations and the heritage alleys of Stone Town.</p>
+        <button class="btn btn-outline learn-more">Learn More</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Mnemba Dolphin & Snorkeling"
+      data-description="Experience a magical encounter with dolphins, snorkel the vibrant coral reefs, and relax on the private Mnemba island lagoon."
+      data-image1="assets/img/dolphin.jpeg"
+      data-image2="assets/img/snorkeling.jpg">
+      <div class="image" style="background-image:url('assets/img/dolphin.jpeg');"></div>
+      <div class="card-body">
+        <h3>Mnemba Dolphin & Snorkeling</h3>
+        <p>Swim with playful dolphins and snorkel colorful coral gardens.</p>
+        <button class="btn btn-outline learn-more">Learn More</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Nakupenda Sandbank"
+      data-description="Nakupenda offers an unforgettable sandbank experience with crystal waters, tropical seafood lunch, and the perfect sunbathing paradise."
+      data-image1="assets/img/mnembabeauty.jpg"
+      data-image2="assets/img/sandbank.jpg">
+      <div class="image" style="background-image:url('assets/img/mnembabeauty.jpg');"></div>
+      <div class="card-body">
+        <h3>Nakupenda Sandbank</h3>
+        <p>Swim, snorkel and sunbathe on the powdery sandbar.</p>
+        <button class="btn btn-outline learn-more">Learn More</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Baraka Aquarium & Sunset Cruise"
+      data-description="Baraka Aquarium & Sunset Cruise offers an exciting encounter with sea turtles at Baraka Aquarium and a relaxing evening cruise with stunning sunset views over the ocean."
+      data-image1="assets/img/mnemba3.jpg"
+      data-image2="assets/img/sunset-cruise.jpg">
+      <div class="image" style="background-image:url('assets/img/mnemba3.jpg');"></div>
+      <div class="card-body">
+        <h3>Baraka Aquarium & Sunset Cruise</h3>
+        <p>Swim with turtles and enjoy a beautiful sunset cruise.</p>
+        <button class="btn btn-outline learn-more">Learn More</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Prison Island"
+      data-description="Prison Island offers a historical tour with giant Aldabra tortoises, ancient prison ruins, and clear waters perfect for snorkeling and relaxation."
+      data-image1="assets/img/prison.jpeg"
+      data-image2="assets/img/tortoises.jpg">
+      <div class="image" style="background-image:url('assets/img/prison.jpeg');"></div>
+      <div class="card-body">
+        <h3>Prison Island</h3>
+        <p>See giant Aldabra tortoises and historic prison ruins.</p>
+        <button class="btn btn-outline learn-more">Learn More</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Jozani Forest & Swahili Cave"
+      data-description="Explore Jozani Forest to see the rare red colobus monkeys, walk through lush mangroves, and discover the serene Kuza Cave filled with natural beauty and tranquility."
+      data-image1="assets/img/jozani4.jpg"
+      data-image2="assets/img/red-colobus.jpg">
+      <div class="image" style="background-image:url('assets/img/jozani4.jpg');"></div>
+      <div class="card-body">
+        <h3>Jozani Forest & Swahili Cave</h3>
+        <p>Explore red colobus monkeys and walk through lush mangroves.</p>
+        <button class="btn btn-outline learn-more">Learn More</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Details Section (Hidden) -->
+  <div class="details-view" id="details-view">
+    <button class="btn btn-primary" id="back-btn">← Back to Tours</button>
+    <h2 id="details-title"></h2>
+    
+    <div class="detail-content" id="detail-content">
+      <!-- Content will be inserted here -->
+    </div>
+  </div>
+
+  <section id="gallery" class="section">
+    <header class="section-head">
+      <h2>Photo Highlights</h2>
+      <p>Swap these placeholders with your own photos easily.</p>
+    </header>
+    <div class="gallery">
+      <img src="assets/img/visitors1.jpg" alt="Dhow at golden sunset">
+      <img src="assets/img/safari1.jpg" alt="Elephants walking in line">
+      <img src="assets/img/zanzibar1.jpg" alt="Couple snorkeling over reef">
+      <img src="assets/img/food.jpg" alt="Green boardwalk in forest">
+      <img src="assets/img/seafood.jpg" alt="Historic door in Stone Town">
+      <img src="assets/img/safari2.jpg" alt="Sandbank with turquoise water">
+    </div>
+  </section>
+</main>
+
+  <footer class="footer">
+    <div class="container grid-4">
+      <div>
+        <div class="flex-start" style="display: flex; align-items: center;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" style="height: 60px; margin-right: 10px;">
+            <polygon points="10,50 30,20 50,50 70,15 90,50" fill="#ff7a00"/>
+            <circle cx="68" cy="14" r="6" fill="#ff7a00"/>
+            <line x1="68" y1="6" x2="68" y2="2" stroke="#ff7a00" stroke-width="1"/>
+            <line x1="64" y1="8" x2="61" y2="5" stroke="#ff7a00" stroke-width="1"/>
+            <line x1="72" y1="8" x2="75" y2="5" stroke="#ff7a00" stroke-width="1"/>
+          </svg>
+          <div>
+            <h3 style="margin: 0; font-size: 20px; color: white;">MOHAMMED</h3>
+            <p style="margin: 0; font-size: 16px; color: #ff7a00; font-weight: 600;">TOUR AND SAFARI</p>
+          </div>
+        </div>
+        <p>Trusted Zanzibar & Tanzania safaris: Serengeti, Ngorongoro, Kilimanjaro, and island excursions.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/share/1BxfVFNu4J/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/muhammed_zanzibar/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/255718665620" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tours.html">Safari</a></li>
+          <li><a href="zanzibar.html">Zanzibar</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Top Tours</h4>
+        <ul class="links">
+          <li><a href="tours.html#serengeti">Serengeti Migration</a></li>
+          <li><a href="zanzibar.html#mnemba">Mnemba Snorkeling</a></li>
+          <li><a href="zanzibar.html#safariblue">Safari Blue</a></li>
+          <li><a href="zanzibar.html#spice">Spice Farm</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-location-dot"></i> Tunguu, Zanzibar, Tanzania</li>
+          <li><i class="fa-solid fa-phone"></i> +255 718 665 620</li>
+          <li><i class="fa-solid fa-envelope"></i> muhammedsalum625@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footnote">
+      <p>© 2025 Muhammed Tour & Safari. All rights reserved.</p>
+      <div class="policy">
+        <a href="#">Terms</a> • <a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const learnMoreBtns = document.querySelectorAll(".learn-more");
+    const cardsContainer = document.getElementById("cards-container");
+    const detailsView = document.getElementById("details-view");
+    const detailsTitle = document.getElementById("details-title");
+    const detailContent = document.getElementById("detail-content");
+    const backBtn = document.getElementById("back-btn");
+
+    // Tour details with two paragraphs and images
+    const tourDetails = {
+      "Spice Farm & Stone Town": {
+        paragraphs: [
+          "Discover the rich spices of Zanzibar at a traditional spice farm. Learn about cloves, cinnamon, vanilla, and nutmeg, and how they're grown and harvested. Experience the fragrant aromas and even taste some fresh tropical fruits.",
+          "Explore the UNESCO World Heritage Site of Stone Town with its narrow alleys, bustling bazaars, and historic buildings. See the famous carved doors, visit the former slave market, and learn about Zanzibar's rich cultural history."
+        ],
+        images: [
+          "assets/img/spice2.jpeg",
+          "assets/img/zanzibar3.jpg"
+        ]
+      },
+      "Mnemba Dolphin & Snorkeling": {
+        paragraphs: [
+          "Embark on an exciting boat trip to find dolphins in their natural habitat. Watch these magnificent creatures play and swim alongside the boat. With luck, you might even have the opportunity to snorkel with them in the clear blue waters.",
+          "Snorkel at Mnemba Atoll, one of Zanzibar's most beautiful coral reefs. Discover vibrant marine life including tropical fish, sea turtles, and colorful corals. The crystal-clear waters provide excellent visibility for an unforgettable underwater experience."
+        ],
+        images: [
+          "assets/img/dolphin.jpeg",
+          "assets/img/dolphin2.jpeg"
+        ]
+      },
+      "Nakupenda Sandbank": {
+        paragraphs: [
+          "Visit the stunning Nakupenda Sandbank, a pristine strip of white sand surrounded by turquoise waters. This natural wonder appears only during low tide, creating a perfect paradise for swimming, sunbathing, and relaxation.",
+          "Enjoy a delicious seafood barbecue lunch prepared fresh on the sandbank. Taste grilled fish, lobster, and other local delicacies while taking in the breathtaking views of the ocean. This is the ultimate tropical island experience."
+        ],
+        images: [
+          "assets/img/mnembabeauty.jpg",
+          "assets/img/Nakupenda3.jpeg"
+        ]
+      },
+      "Baraka Aquarium & Sunset Cruise": {
+        paragraphs: [
+          "Visit the Baraka Natural Aquarium, a unique seawater enclosure where you can swim with and feed sea turtles. Learn about conservation efforts and get up close with these gentle creatures in their natural habitat.",
+          "Embark on a romantic sunset dhow cruise along the coast of Zanzibar. Enjoy the spectacular colors of the African sunset while sipping on refreshing drinks. This peaceful experience is the perfect way to end your day in paradise."
+        ],
+        images: [
+          "assets/img/mnemba3.jpg",
+          "assets/img/aquqrimu2.jpg"
+        ]
+      },
+      "Prison Island": {
+        paragraphs: [
+          "Visit the historic Prison Island, originally built to hold rebellious slaves and later used as a quarantine station. Explore the ruins and learn about the island's fascinating history while enjoying beautiful ocean views.",
+          "Meet the giant Aldabra tortoises, some over 100 years old, that inhabit the island. You can feed and interact with these gentle giants. The island also offers excellent snorkeling opportunities in its crystal-clear waters."
+        ],
+        images: [
+          "assets/img/prison.jpeg",
+          "assets/img/jozani2.jpg"
+        ]
+      },
+      "Jozani Forest & Swahili Cave": {
+        paragraphs: [
+          "Explore Jozani Forest, Zanzibar's only national park, home to the rare red colobus monkeys. These endangered primates are unique to Zanzibar and can be observed in their natural habitat. Walk through the lush forest and mangrove ecosystem.",
+          "Discover the mystical Kuza Cave, a cultural and spiritual site with crystal-clear natural spring water. Learn about the cave's significance in Swahili culture and take a refreshing dip in the sacred waters. The cave offers a peaceful retreat from the tropical heat."
+        ],
+        images: [
+          "assets/img/jozani4.jpg",
+          "assets/img/jozani3.jpg"
+        ]
+      }
+    };
+
+    learnMoreBtns.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const card = e.target.closest(".card");
+        const title = card.dataset.title;
+
+        // Show details view
+        cardsContainer.classList.add("hidden");
+        detailsView.classList.add("active");
+
+        // Populate content
+        detailsTitle.textContent = title;
+        detailContent.innerHTML = "";
+
+        if (tourDetails[title]) {
+          const details = tourDetails[title];
+          
+          // Create first item (text left, image right)
+          const item1 = document.createElement("div");
+          item1.className = "detail-item";
+          
+          const text1 = document.createElement("div");
+          text1.className = "detail-text";
+          text1.innerHTML = `<p>${details.paragraphs[0]}</p>`;
+          
+          const image1 = document.createElement("div");
+          image1.className = "detail-image";
+          image1.innerHTML = `<img src="${details.images[0]}" alt="${title}">`;
+          
+          item1.appendChild(text1);
+          item1.appendChild(image1);
+          
+          // Create second item (image left, text right)
+          const item2 = document.createElement("div");
+          item2.className = "detail-item reverse";
+          
+          const text2 = document.createElement("div");
+          text2.className = "detail-text";
+          text2.innerHTML = `<p>${details.paragraphs[1]}</p>`;
+          
+          const image2 = document.createElement("div");
+          image2.className = "detail-image";
+          image2.innerHTML = `<img src="${details.images[1]}" alt="${title}">`;
+          
+          item2.appendChild(image2);
+          item2.appendChild(text2);
+          
+          // Add items to content
+          detailContent.appendChild(item1);
+          detailContent.appendChild(item2);
+          
+          // Animate items with staggered timing
+          setTimeout(() => {
+            item1.classList.add("visible");
+          }, 300);
+          
+          setTimeout(() => {
+            item2.classList.add("visible");
+          }, 800);
+        }
+      });
+    });
+
+    backBtn.addEventListener("click", () => {
+      detailsView.classList.remove("active");
+      setTimeout(() => {
+        cardsContainer.classList.remove("hidden");
+      }, 300);
+    });
+  });
+  </script>
+</body>
+</html>
